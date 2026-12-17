@@ -1,25 +1,27 @@
-# Field test — Table Tennis Recorder v0.2.0
+# Field test — Table Tennis Recorder v0.2.1
 
-This is the first **full recorder** build. It replaces the v0.1.0 diagnostic test. The
-previous build showed that both cameras can record; v0.2.0 adds microphone sound, a built-in
-player, free rotation and the highest video quality that both cameras support equally.
+This is the orientation hotfix for the full recorder. It keeps the **same server download
+address** as the previous build; the file at that address now contains v0.2.1 (version code 3).
+The v0.1.0 diagnostic proved both cameras, v0.2.0 added sound, the in-app player and the highest
+shared quality, and v0.2.1 fixes the two orientation problems seen on the OnePlus.
 
 The app must be tested on the target **OnePlus 10 Pro 5G**, mounted at the **center of the
 net** with the front camera facing one player and the rear camera facing the other.
 
 ## Download
 
-- [Play of Time server](https://playoftime.online/tabletennis/table-tennis-recorder-0.2.0-debug.apk)
-- [GitHub release v0.2.0](https://github.com/baabroad1-rgb/table-tennis-recorder-diagnostic/releases/tag/v0.2.0)
+- [Play of Time server — the same address as before, now v0.2.1](https://playoftime.online/tabletennis/table-tennis-recorder-0.2.0-debug.apk)
+- [GitHub release v0.2.1](https://github.com/baabroad1-rgb/table-tennis-recorder-diagnostic/releases/tag/v0.2.1)
 - [Distribution repository](https://github.com/baabroad1-rgb/table-tennis-recorder-diagnostic)
 
 The old diagnostic v0.1.0 remains available from its [release page](https://github.com/baabroad1-rgb/table-tennis-recorder-diagnostic/releases/tag/diagnostic-0.1.0).
 
 ## 1. Install and permissions
 
-1. Install the APK over v0.1.0 (same package and debug key, so it should update in place).
-2. Launch **Table Tennis Recorder**. The phone may be held in any orientation — the app no
-   longer forces landscape.
+1. Install the APK over v0.1.0 or v0.2.0 (same package and debug key, so it should update in
+   place; the new version code is 3).
+2. Launch **Table Tennis Recorder**. The app now follows the **physical sensor** even when
+   Android's auto-rotate screen setting is off. It is not locked to landscape.
 3. Grant **Camera** and **Microphone**. Both are required. If microphone access is denied, the
    app shows a blocking card and does not start a silent recording.
 4. Wait for the top line `Ready · <quality> · both cameras live`, for example
@@ -30,10 +32,13 @@ The old diagnostic v0.1.0 remains available from its [release page](https://gith
 
 ### Orientation
 
-1. While idle, rotate the phone between landscape and portrait.
-2. Both views should stay upright and the **front camera must not flip upside down** in
-   portrait. Check both orientations in preview and in a saved file.
-3. Rotating during an active recording is treated as an interruption: the current file is
+1. Leave Android's auto-rotate setting **off** — that is the setting where the bug appeared.
+2. While idle, rotate the phone between landscape and portrait. The app itself should rotate
+   the UI; wait for `Starting cameras…` to finish and for `Ready` to return.
+3. Both views must stay upright and must be **identically oriented**. The front and rear feeds
+   must not be rotated 180° relative to each other; in portrait the front must not be upside
+   down. Check the preview and a saved file.
+4. Rotating during an active recording is treated as an interruption: the current file is
    finalized and saved, then the camera session is re-created for the new orientation. Note if
    that is acceptable or if the session should continue across rotation.
 
@@ -74,7 +79,7 @@ Record the results or mark clearly when a test was not done.
 |---|---|
 | Setup at the net | Mount at the **net center**; cameras point along the table in opposite directions. Both players stay visible through typical lateral movement. Note any blind spots and whether the net or mount blocks important body landmarks (head, hands, feet). |
 | Independent feeds | Covering one lens affects only its panel in preview and playback. |
-| Orientation | Rotate between landscape and portrait while idle; both players stay upright and the front is not upside down or mistakenly mirrored. |
+| Orientation | With Android auto-rotate off, rotate between landscape and portrait while idle; both players stay upright, both feeds are identically oriented, and the front is not upside down, rotated relative to the rear, or mistakenly mirrored. |
 | Timing | Film a common flash reflected onto both sides at the beginning and end. Compare the first illuminated frames. Proposed tolerance is 100 ms at each end with no growing offset. Record the measurement or mark unverified. |
 | Five minutes of play | One playable MP4 with both views moving throughout, correct orientation and no obvious freezes. |
 | Repeat and interrupt | A second session saves separately. Permission denial, interruption and failed saves produce clear status without crashing. |
