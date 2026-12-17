@@ -5,6 +5,9 @@ finished app, and this repository does not contain the application source.
 
 **Download:** [table-tennis-diagnostic-0.1.0-debug.apk](https://github.com/baabroad1-rgb/table-tennis-recorder-diagnostic/releases/download/diagnostic-0.1.0/table-tennis-diagnostic-0.1.0-debug.apk)
 
+**Play of Time mirror:**
+[playoftime.online/tabletennis/table-tennis-diagnostic-0.1.0-debug.apk](https://playoftime.online/tabletennis/table-tennis-diagnostic-0.1.0-debug.apk)
+
 - Package: `com.tabletennis.recorder`
 - Version: `0.1.0` (debug-signed)
 - Target device: OnePlus 10 Pro 5G, Android 12 or newer
