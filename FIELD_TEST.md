@@ -7,6 +7,9 @@ not enough; the saved MP4 must be checked too.
 The build is a debug APK. It is not a release/Play build and the app is not intended to be
 published from this milestone.
 
+Download: [Play of Time server](https://playoftime.online/tabletennis/table-tennis-diagnostic-0.1.0-debug.apk)
+· [GitHub mirror](https://github.com/baabroad1-rgb/table-tennis-recorder-diagnostic/releases/tag/diagnostic-0.1.0).
+
 ## 1. Install the APK
 
 1. Copy the APK from the [diagnostic 0.1.0 release](https://github.com/baabroad1-rgb/table-tennis-recorder-diagnostic/releases/tag/diagnostic-0.1.0) to the phone by any normal file-transfer
