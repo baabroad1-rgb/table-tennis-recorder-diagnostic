@@ -14,9 +14,8 @@ OnePlus 10 Pro 5G. This repository does not contain the application source.
 - SHA-256: `2A0835223940BFDECACEE1F3F3E72F6BCD6F7D9651EE6039B4D922F06C408FDC`
 
 The server file name is intentionally unchanged from the previous release so the address stored
-on the phone does not change. The old GitHub v0.2.0, v0.2.1 and v0.2.2 download URLs also serve
-this build. If the phone presents the old download from its browser cache, reload the page or
-clear the cached download once.
+on the phone does not change. The current GitHub release is v0.2.3. If the phone presents an
+old download from its browser cache, reload the page or clear the cached download once.
 
 ## What v0.2.3 fixes
 
