@@ -1,43 +1,38 @@
-# Table Tennis Recorder — Android MVP
+# Table Tennis Recorder — Android MVP (v0.2.1)
 
 Distribution point for the debug APK of the Table Tennis Recorder dual-camera app for the
 OnePlus 10 Pro 5G. This repository does not contain the application source.
 
 ## Download
 
-- **Play of Time server:**
+- **Play of Time server — the same address as before, now serving v0.2.1:**
   [table-tennis-recorder-0.2.0-debug.apk](https://playoftime.online/tabletennis/table-tennis-recorder-0.2.0-debug.apk)
-- **GitHub release v0.2.0:**
-  [table-tennis-recorder-0.2.0-debug.apk](https://github.com/baabroad1-rgb/table-tennis-recorder-diagnostic/releases/download/v0.2.0/table-tennis-recorder-0.2.0-debug.apk)
-- Package: `com.tabletennis.recorder`, version `0.2.0` (version code 2), debug-signed
-- Size: 22,488,362 bytes
-- SHA-256: `D2EFE6ADAAEFEA18B9633243171DD143B06EA9694E8D64290D52A0F1407DFD34`
+- **GitHub release v0.2.1:**
+  [table-tennis-recorder-0.2.1-debug.apk](https://github.com/baabroad1-rgb/table-tennis-recorder-diagnostic/releases/download/v0.2.1/table-tennis-recorder-0.2.1-debug.apk)
+- Package: `com.tabletennis.recorder`, version `0.2.1` (version code 3), debug-signed
+- Size: 21,542,878 bytes
+- SHA-256: `689BC01FC27805300F90315BAECA00F6DDB26FFF76E68326EEF2084F4CDBEA2E`
 
-## What v0.2.0 does
+The server file name is intentionally unchanged from the previous release so the address stored
+on the phone does not change. The old GitHub v0.2.0 download URL also serves the fixed build.
+If the phone presents the old download from its browser cache, reload the page or clear the
+cached download once.
 
-- Records the front and rear cameras into **one synchronized split-screen MP4**: front on the
-  left, rear on the right, equal full frames without cropping.
-- **Records microphone sound** and can play the result in the **built-in player** with audio.
-- **Follows the phone's rotation**; landscape is not forced. Rotation while recording is
-  treated as an interruption: the current file is saved and the camera session is recreated.
-- Selects the **highest video quality supported equally by both cameras** and falls back to the
-  next shared quality if the pair cannot bind it. The selected quality is shown in the app.
-- Saves under `Movies/TableTennis` with a timestamped name. The app waits for the recording to
-  finalize before reporting success and keeps playable partial files.
-- Has **no `INTERNET` permission** and performs no uploads. Recording, playback and storage are
-  local to the phone.
-- Does **not** implement pose analysis, rally detection, editing or commentary; that is a future
-  phase of the specification.
+## What v0.2.1 fixes
 
-The front-in-portrait orientation fix and the new sound, player and quality features are in this
-build but still need verification on the target phone.
+- **Auto-rotate off:** the app now follows the phone's physical sensor even when Android's
+  auto-rotate screen setting is off. It is not fixed to landscape; a physically landscape
+  phone gets a landscape UI, and a physically portrait phone gets a portrait UI.
+- **Both camera feeds match:** in portrait, CameraX 1.7.0 composition on the OnePlus rotated the
+  front tile 180° relative to the rear. v0.2.1 rotates only the front composition tile by 180°
+  for portrait targets. Front and rear should now be identically oriented and not mirrored.
+- **No 30-second limit, microphone sound, built-in player, highest shared quality, and
+  `Movies/TableTennis` saving** from v0.2.0 are kept.
+- **No `INTERNET` permission**, no uploads and no analysis. Pose analysis is still future work.
 
 ## Install and test
 
-Installation, the full field checklist and the report template are in
-[FIELD_TEST.md](FIELD_TEST.md). The previous v0.1.0 diagnostic remains available from its
-[release page](https://github.com/baabroad1-rgb/table-tennis-recorder-diagnostic/releases/tag/diagnostic-0.1.0).
-
-The target position is the **center of the net**, with the front camera facing one player and
-the rear camera facing the other, both looking along the length of the table. The v0.1.0 phone
-test confirmed that both cameras can record; v0.2.0 is the next field build.
+Installation, the orientation checks (with auto-rotate off) and the full field checklist are in
+[FIELD_TEST.md](FIELD_TEST.md). The target position is the **center of the net**, with the front
+camera facing one player and the rear camera facing the other. v0.2.1 has not yet been tested on
+the OnePlus; the v0.1.0 diagnostic confirmed that both cameras can record.
