@@ -1,25 +1,26 @@
-# Field test — Table Tennis Recorder v0.2.1
+# Field test — Table Tennis Recorder v0.2.2
 
 This is the orientation hotfix for the full recorder. It keeps the **same server download
-address** as the previous build; the file at that address now contains v0.2.1 (version code 3).
+address** as the previous build; the file at that address now contains v0.2.2 (version code 4).
 The v0.1.0 diagnostic proved both cameras, v0.2.0 added sound, the in-app player and the highest
-shared quality, and v0.2.1 fixes the two orientation problems seen on the OnePlus.
+shared quality. v0.2.1 fixed the physical-orientation follow but over-corrected only the
+portrait front tile; v0.2.2 applies the front-tile 180° correction at every orientation.
 
 The app must be tested on the target **OnePlus 10 Pro 5G**, mounted at the **center of the
 net** with the front camera facing one player and the rear camera facing the other.
 
 ## Download
 
-- [Play of Time server — the same address as before, now v0.2.1](https://playoftime.online/tabletennis/table-tennis-recorder-0.2.0-debug.apk)
-- [GitHub release v0.2.1](https://github.com/baabroad1-rgb/table-tennis-recorder-diagnostic/releases/tag/v0.2.1)
+- [Play of Time server — the same address as before, now v0.2.2](https://playoftime.online/tabletennis/table-tennis-recorder-0.2.0-debug.apk)
+- [GitHub release v0.2.2](https://github.com/baabroad1-rgb/table-tennis-recorder-diagnostic/releases/tag/v0.2.2)
 - [Distribution repository](https://github.com/baabroad1-rgb/table-tennis-recorder-diagnostic)
 
 The old diagnostic v0.1.0 remains available from its [release page](https://github.com/baabroad1-rgb/table-tennis-recorder-diagnostic/releases/tag/diagnostic-0.1.0).
 
 ## 1. Install and permissions
 
-1. Install the APK over v0.1.0 or v0.2.0 (same package and debug key, so it should update in
-   place; the new version code is 3).
+1. Install the APK over v0.1.0, v0.2.0 or v0.2.1 (same package and debug key, so it should
+   update in place; the new version code is 4).
 2. Launch **Table Tennis Recorder**. The app now follows the **physical sensor** even when
    Android's auto-rotate screen setting is off. It is not locked to landscape.
 3. Grant **Camera** and **Microphone**. Both are required. If microphone access is denied, the
@@ -36,8 +37,9 @@ The old diagnostic v0.1.0 remains available from its [release page](https://gith
 2. While idle, rotate the phone between landscape and portrait. The app itself should rotate
    the UI; wait for `Starting cameras…` to finish and for `Ready` to return.
 3. Both views must stay upright and must be **identically oriented**. The front and rear feeds
-   must not be rotated 180° relative to each other; in portrait the front must not be upside
-   down. Check the preview and a saved file.
+   must not be rotated 180° relative to each other; the front must not be upside down in
+   portrait or landscape. v0.2.2 rotates the front composition tile by 180° at every target
+   orientation. Check the preview and a saved file.
 4. Rotating during an active recording is treated as an interruption: the current file is
    finalized and saved, then the camera session is re-created for the new orientation. Note if
    that is acceptable or if the session should continue across rotation.
