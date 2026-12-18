@@ -19,6 +19,7 @@ tracking, no calibrated stereo, no 3D reconstruction and no cloud service.
      from a set does not delete the file.
 3. Open a set. Choose **Игрок слева (передняя камера)** or **Игрок справа (задняя камера)**.
    Only the chosen side is analysed.
+   Tapping a recording card opens that clip in the existing in-app player.
 4. Tap **Анализировать**. The app reads the saved files locally and reports progress.
 5. The report shows up to three findings. Each finding has **Что не так**, **Как исправить** and,
    where evidence exists, **Смотреть фрагмент**. The fragment player plays the source video from
