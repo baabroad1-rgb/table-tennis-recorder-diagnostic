@@ -1,39 +1,63 @@
-# Table Tennis Recorder — Android MVP (v0.2.3)
+# Table Tennis Recorder — Android v0.3.0
 
 Distribution point for the debug APK of the Table Tennis Recorder dual-camera app for the
 OnePlus 10 Pro 5G. This repository does not contain the application source.
 
 ## Download
 
-- **Play of Time server — the same address as before, now serving v0.2.3:**
+- **Play of Time server — the same address as before, now serving v0.3.0:**
   [table-tennis-recorder-0.2.0-debug.apk](https://playoftime.online/tabletennis/table-tennis-recorder-0.2.0-debug.apk)
-- **GitHub release v0.2.3:**
-  [table-tennis-recorder-0.2.3-debug.apk](https://github.com/baabroad1-rgb/table-tennis-recorder-diagnostic/releases/download/v0.2.3/table-tennis-recorder-0.2.3-debug.apk)
-- Package: `com.tabletennis.recorder`, version `0.2.3` (version code 5), debug-signed
-- Size: 21,446,666 bytes
-- SHA-256: `2A0835223940BFDECACEE1F3F3E72F6BCD6F7D9651EE6039B4D922F06C408FDC`
+- **GitHub release v0.3.0:**
+  [table-tennis-recorder-0.3.0-debug.apk](https://github.com/baabroad1-rgb/table-tennis-recorder-diagnostic/releases/download/v0.3.0/table-tennis-recorder-0.3.0-debug.apk)
+- Package: `com.tabletennis.recorder`, version `0.3.0` (version code 6), debug-signed
+- Size: 75,866,444 bytes
+- SHA-256: `87C41721CE18EEB8B8FA9A64C3B239E879AB77093D3665ECE661C53301DE7C76`
 
 The server file name is intentionally unchanged from the previous release so the address stored
-on the phone does not change. The current GitHub release is v0.2.3. If the phone presents an
-old download from its browser cache, reload the page or clear the cached download once.
+on the phone does not change. The current GitHub release is v0.3.0. If the phone presents an old
+download from its browser cache, reload the page or clear the cached download once.
 
-## What v0.2.3 fixes
+The APK is larger than the recorder-only builds because MediaPipe Tasks Vision and the pose model
+are bundled for offline analysis.
 
-- **Auto-rotate off:** the app now follows the phone's physical sensor even when Android's
-  auto-rotate screen setting is off. It is not fixed to landscape; a physically landscape
-  phone gets a landscape UI, and a physically portrait phone gets a portrait UI.
-- **Front orientation relative to v0.2.2:** v0.2.2 applied an extra 180° rotation to the front
-  composition tile at every target. The owner reported the front was still upside down and
-  asked for it to be inverted relative to v0.2.2. v0.2.3 removes that extra 180° rotation; the
-  front tile now uses the same normal scale as the rear, so its orientation is inverted relative
-  to v0.2.2.
-- **No 30-second limit, microphone sound, built-in player, highest shared quality, and
-  `Movies/TableTennis` saving** from v0.2.0 are kept.
-- **No `INTERNET` permission**, no uploads and no analysis. Pose analysis is still future work.
+## What v0.3.0 adds
+
+- **Sets of recordings:** a local library under **Наборы** with an automatic session per
+  calendar day and manually named player collections. A recording can belong to both. Video
+  files remain in `Movies/TableTennis`; removing a recording from a set does not delete it.
+- **On-device amateur coach:** choose **Игрок слева (передняя камера)** or **Игрок справа
+  (задняя камера)** in a set and tap **Анализировать**. Only the selected player is analysed.
+- **Short report:** up to three findings of **Что не так** and **Как исправить**, based on
+  simple checks of knee bend, recovery after a swing, torso rotation, lateral footwork and
+  visibility. The report states when several recordings show the same issue.
+- **Evidence fragments:** the finding's source interval is played inside the app with the
+  selected player's skeleton drawn over the video. The other half is dimmed. These are in-app
+  playback ranges, not separately exported annotated videos.
+- **Preliminary forehand/backhand counts:** an approximate attempt based only on wrist motion.
+  There is no ball or racket tracking, so the counts can be wrong.
+- **Offline:** the model is in the APK. The app has no `INTERNET` permission and performs no
+  uploads. Camera and microphone permissions are still required for the recorder.
+
+The recorder features from v0.2.0-v0.2.3 remain: two-camera split-screen MP4 with sound,
+fullSensor physical-orientation following, the v0.2.3 front-tile orientation, the built-in
+player and saving under `Movies/TableTennis`.
+
+The full feature description, thresholds, storage locations and limitations are in
+[AMATEUR_COACH.md](AMATEUR_COACH.md).
+
+## Limits and pending checks
+
+This is for amateur players, not champion-level biomechanics. There is no 3D reconstruction, no
+calibrated stereo, and no ball or racket tracking. The two cameras face opposite players. The
+thresholds and the forehand/backhand heuristic have not been tuned on the owner's actual footage.
+
+v0.3.0 has not yet been tested on the OnePlus. Recognition rate, processing time, heat, table
+and net occlusion, skeleton alignment, portrait/landscape behavior and the plausibility of the
+stroke counts all need a real field check. The original recorder checklist (sound, player,
+quality, net-center framing, timing and five-minute run) also remains partly pending.
 
 ## Install and test
 
-Installation, the orientation checks (with auto-rotate off) and the full field checklist are in
-[FIELD_TEST.md](FIELD_TEST.md). The target position is the **center of the net**, with the front
-camera facing one player and the rear camera facing the other. v0.2.3 has not yet been tested on
-the OnePlus; the v0.1.0 diagnostic confirmed that both cameras can record.
+Installation, the old recorder checks and the new coach checks are in [FIELD_TEST.md](FIELD_TEST.md).
+The target position is the **center of the net**, with the front camera facing one player and the
+rear camera facing the other.
