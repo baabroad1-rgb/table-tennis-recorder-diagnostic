@@ -10,8 +10,8 @@ OnePlus 10 Pro 5G. This repository does not contain the application source.
 - **GitHub release v0.3.0:**
   [table-tennis-recorder-0.3.0-debug.apk](https://github.com/baabroad1-rgb/table-tennis-recorder-diagnostic/releases/download/v0.3.0/table-tennis-recorder-0.3.0-debug.apk)
 - Package: `com.tabletennis.recorder`, version `0.3.0` (version code 6), debug-signed
-- Size: 75,866,444 bytes
-- SHA-256: `87C41721CE18EEB8B8FA9A64C3B239E879AB77093D3665ECE661C53301DE7C76`
+- Size: 76,676,484 bytes
+- SHA-256: `0BF1B6B9387C1351345353F5880DF6D8DE76B1EE0182A4CA7E743FB959DDF95D`
 
 The server file name is intentionally unchanged from the previous release so the address stored
 on the phone does not change. The current GitHub release is v0.3.0. If the phone presents an old
